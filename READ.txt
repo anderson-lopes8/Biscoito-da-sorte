@@ -1,0 +1,16 @@
+Terminal...
+powershell ...
+
+npx expo start --web --clear
+
+
+
+
+
+
+Melhorias:
+Frases corrigidas
+Visual
+Interação e animação
+O sorteio não repete a mesma frase duas vezes seguidas
+Um botão "Novo biscoito" volta ao biscoito fechado
