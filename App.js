@@ -1,176 +1,276 @@
-import React, { Component } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
+import React, { useRef, useState } from "react";
+import {
+  Animated,
+  Image,
+  Platform,
+  Pressable,
+  Share,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { StatusBar } from "expo-status-bar";
+import { FRASES } from "./frases";
 
-class App extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      textoFrase: "Quebre o biscoito!",
-      urlImagem: require("./assets/biscoito.png"),
-    };
+const IMG_FECHADO = require("./assets/biscoito.png");
+const IMG_ABERTO = require("./assets/biscoitoAberto.png");
 
-    this.quebraBiscoito = this.quebraBiscoito.bind(this);
 
-    this.frases = [
-      "Acredite no seu potencial, ele é maior do que imagina.",
-      "Toda conquista começa com uma decisão.",
-      "O sucesso encontra quem está preparado.",
-      "Seja a energia que deseja atrair.",
-      "Cada dia é uma nova oportunidade de vencer.",
-      "A vida trará coisas boas se tiveres paciência.",
-      "Demonstre amor e alegria em todas as oportunidades e verás que a paz nasce dentro de você.",
-      "Não compense na ira o que lhe falta na razão.",
-      "Defeitos e virtudes são apenas dois lados da mesma moeda.",
-      "A maior de todas as torres começa no solo.",
-      "Não há que ser forte. Há que ser flexível.",
-      "Gente todo dia arruma os cabelos, por que não o coração?",
-      "Há três coisas que jamais voltam; a flecha lançada, a palavra dita e a oportunidade perdida.",
-      "A juventude não é uma época da vida, é um estado de espírito.",
-      "Podemos escolher o que semear, mas somos obrigados a colher o que plantamos.",
-      "Dê toda a atenção para a formação dos teus filhos, sobretudo por exemplos de tua própria vida.",
-      "Siga os bons e aprenda com eles.",
-      "Não importa o tamanho da montanha, ela não pode tapar o sol.",
-      "O bom-senso vai mais longe do que muito conhecimento.",
-      "Quem quer colher rosas deve suportar os espinhos.",
-      "São os nossos amigos que nos ensinam as mais valiosas lições.",
-      "Uma iniciativa mal-sucedida não significa o final de tudo. Sempre existe uma nova oportunidade.",
-      "Aquele que se importa com o sentimento dos outros, não é um tolo.",
-      "A adversidade é um espelho que reflete o verdadeiro eu.",
-      "Lamentar aquilo que não temos é desperdiçar aquilo que já possuímos.",
-      "Uma bela flor é incompleta sem suas folhas.",
-      "Sem o fogo do entusiasmo, não há o calor da vitória.",
-      "Não há melhor negócio que a vida. A gente há obtém a troco de nada.",
-      "O riso é a menor distância entre duas pessoas.",
-      "Você é jovem apenas uma vez. Depois precisa inventar outra desculpa.",
-      "É mais fácil conseguir o perdão do que a permissão.",
-      "Os defeitos são mais fortes quando o amor é fraco.",
-      "Amizade e Amor são coisas que podem virar uma só num piscar de olhos.",
-      "Surpreender e ser surpreendido é o segredo do amor.",
-      "Faça pequenas coisas agora e maiores coisas lhe serão confiadas cada dia.",
-      "Todo mundo é capaz de denominar uma dor, exceto quem a sente.",
-      "A paciência na adversidade é o sinal de um coração sensível.",
-      "A sorte favorece a mente bem preparada.",
-      "Sua visão se tornará clara apenas quando você puder olhar dentro de seu coração.",
-      "Quem olha para fora sonha; quem olha para dentro acorda.",
-      "As pessoas se esquecerão do que você disse e do que você fez… mas nunca se esquecerão de como você as fez sentir.",
-      "Espere pelo mais sábio dos conselhos: o tempo.",
-      "Todas as coisas são difíceis antes de se tornarem fáceis.",
-      "Você pode encontrar a si mesmo fazendo ou dizendo coisas que você nunca imaginou possíveis.",
-      "Se você se sente só é porque construiu muros ao invés de pontes.",
-      "Vencer é 90 por cento suor e 40 por cento técnica.",
-      "O amor está mais próximo do que você imagina.",
-      "A vida coloca em nossa frente opções.",
-      "Você é do tamanho do seu sonho.",
-      "Pare de procurar eternamente; a felicidade está bem ao seu lado.",
-      "Conhecimento é a única virtude e ignorância é o único vício.",
-      "O nosso primeiro e último amor é… o amor-próprio.",
-      "Deixe de lado as preocupações e seja feliz.",
-      "A vontade das pessoas é a melhor das leis.",
-      "Nós somos o que pensamos.",
-      "A maior barreira para o sucesso é o medo do fracasso.",
-      "O pessimista vê a dificuldade em cada oportunidade; O otimista vê a oportunidade em cada dificuldade.",
-      "Muitas das grandes realizações do mundo foram feitas por homens cansados e desanimados que continuaram trabalhando.",
-      "O insucesso é apenas uma oportunidade para recomeçar de novo com mais inteligência.",
-      "O futuro pertence àqueles que acreditam na beleza de seus sonhos.",
-      "Coragem é a resistência ao medo, domínio do medo, e não a ausência do medo.",
-      "O verdadeiro homem mede a sua força, quando se defronta com o obstáculo.",
-      "Você precisa fazer aquilo que pensa que não é capaz de fazer.",
-      "Quem quer vencer um obstáculo deve armar-se da força do leão e da prudência da serpente.",
-      "A adversidade desperta em nós capacidades que, em circunstâncias favoráveis, teriam ficado adormecidas.",
-      "A vida é para quem topa qualquer parada. Não para quem pára em qualquer topada.",
-      "Motivação não é sinônimo de transformação, mas um passo em sua direção.",
-      "O que empobrece o ser humano, não é a falta de dinheiro, mais sim, a falta de fé,motivação e criatividade.",
-      "Inspiração vem dos outros. Motivação vem de dentro de nós.",
-      "Não acredite mais em pessoas especiais, mas em momentos especiais com pessoas habituais.",
-      "A nossa vida tem 4 sentidos…amar, sofrer, lutar e vencer. Ame muito, sofra pouco,lute bastante e vença sempre!",
-      "Nada é por acaso…Acredite em seus sonhos e nos seus potenciais….Na vida tudo se supera..",
-      "Acredite em milagres, mas não dependa deles.",
-      "Você sempre será a sua melhor companhia!",
-      "Realize o óbvio, pense no improvável e conquiste o impossível Latumia.",
-    ];
+// Animações de transform/opacity só rodam no driver nativo fora da web
+const USAR_NATIVO = Platform.OS !== "web";
+
+export default function App() {
+  const [frase, setFrase] = useState(null);
+  const [ocupado, setOcupado] = useState(false);
+  const [copiado, setCopiado] = useState(false);
+
+  const tremida = useRef(new Animated.Value(0)).current;
+  const aparecer = useRef(new Animated.Value(0)).current;
+
+  const aberto = frase !== null;
+
+  function sortearFrase() {
+    let nova;
+    do {
+      nova = FRASES[Math.floor(Math.random() * FRASES.length)];
+    } while (nova === frase);
+    return nova;
   }
 
-  quebraBiscoito() {
-    let numeroAleatorio = Math.floor(Math.random() * this.frases.length);
-    this.setState({
-      textoFrase: '"' + this.frases[numeroAleatorio] + '"',
-      urlImagem: require("./assets/biscoitoAberto.png"),
+  function tremer() {
+    const passo = (valor) =>
+      Animated.timing(tremida, {
+        toValue: valor,
+        duration: 70,
+        useNativeDriver: USAR_NATIVO,
+      });
+
+    return Animated.sequence([
+      passo(1), passo(-1), passo(1), passo(-1), passo(1), passo(0),
+    ]);
+  }
+
+  function quebrar() {
+    if (ocupado) return;
+    setOcupado(true);
+
+    tremer().start(() => {
+      aparecer.setValue(0);
+      setFrase(sortearFrase());
+
+      Animated.timing(aparecer, {
+        toValue: 1,
+        duration: 500,
+        useNativeDriver: USAR_NATIVO,
+      }).start(() => setOcupado(false));
     });
   }
 
-  render() {
-    return (
-      <View style={styles.container}>
-        <Image style={styles.img} source={this.state.urlImagem} />
+  function novoBiscoito() {
+    if (ocupado) return;
+    aparecer.setValue(0);
+    setFrase(null);
+  }
 
-        <Text style={styles.textoFrase}>{this.state.textoFrase}</Text>
-
-        <TouchableOpacity style={styles.botao} onPress={this.quebraBiscoito}>
-          <View style={styles.btnArea}>
-            <Text style={styles.textoBotao}>Quebrar Biscoito</Text>
-          </View>
-        </TouchableOpacity>
-      </View>
-    );
+async function compartilhar() {
+  const texto = `"${frase}"`;
+  try {
+    if (Platform.OS === "web") {
+      if (navigator.share) {
+        await navigator.share({ text: texto });
+      } else {
+        await navigator.clipboard.writeText(texto);
+        setCopiado(true);
+        setTimeout(() => setCopiado(false), 2000);
+      }
+    } else {
+      await Share.share({ message: texto });
+    }
+  } catch (erro) {
+    // o usuário cancelou ou o compartilhamento não está disponível
   }
 }
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#FFF8E7", 
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 50,
-  },
+  const girar = tremida.interpolate({
+    inputRange: [-1, 1],
+    outputRange: ["-8deg", "8deg"],
+  });
 
-  img: {
-    width: 250,
-    height: 250,
-    resizeMode: "contain",
-    marginBottom: 20,
-  },
+  const subirFrase = aparecer.interpolate({
+    inputRange: [0, 1],
+    outputRange: [16, 0],
+  });
 
-  textoFrase: {
-    fontSize: 20,
-    color: "#5C3D2E", 
-    marginVertical: 30,
-    fontStyle: "italic",
-    textAlign: "center",
-    backgroundColor: "#FFE8A3", 
-    padding: 25,
-    borderRadius: 40,
-    borderWidth: 1,
-    borderColor: "#D4A017", 
-  },
+  return (
+    <View style={styles.container}>
+      <StatusBar style="dark" />
 
-  botao: {
-    width: 220,
-    height: 60,
-    backgroundColor: "#F4B942", 
-    borderWidth: 2,
-    borderColor: "#B8860B",
-    borderRadius: 30,
-    elevation: 8,
+      <Text style={styles.titulo}>Biscoito da Sorte</Text>
+
+      <Pressable
+        onPress={aberto ? undefined : quebrar}
+        accessibilityRole="button"
+        accessibilityLabel={aberto ? "Biscoito aberto" : "Quebrar o biscoito"}
+      >
+        <Animated.Image
+          source={aberto ? IMG_ABERTO : IMG_FECHADO}
+          style={[styles.img, { transform: [{ rotate: girar }] }]}
+        />
+      </Pressable>
+
+      <View style={styles.areaFrase}>
+        {aberto ? (
+          <Animated.View
+            style={[
+              styles.papel,
+              { opacity: aparecer, transform: [{ translateY: subirFrase }] },
+            ]}
+          >
+            <Text style={styles.textoFrase}>{`"${frase}"`}</Text>
+          </Animated.View>
+        ) : (
+          <Text style={styles.dica}>Toque no biscoito para quebrá-lo</Text>
+        )}
+      </View>
+
+      <Pressable
+        style={({ pressed }) => [styles.botao, pressed && styles.botaoPressionado]}
+        onPress={aberto ? novoBiscoito : quebrar}
+        disabled={ocupado}
+        accessibilityRole="button"
+        accessibilityLabel={aberto ? "Novo biscoito" : "Quebrar biscoito"}
+      >
+        <Text style={styles.textoBotao}>
+          {aberto ? "Novo biscoito" : "Quebrar biscoito"}
+        </Text>
+      </Pressable>
+
+      {aberto && (
+        <Pressable
+          style={({ pressed }) => [
+            styles.botaoSecundario,
+            pressed && styles.botaoPressionado,
+          ]}
+          onPress={compartilhar}
+          accessibilityRole="button"
+          accessibilityLabel="Compartilhar frase"
+        >
+<Text style={styles.textoBotaoSecundario}>
+  {copiado ? "Frase copiada!" : "Compartilhar frase"}
+</Text>        </Pressable>
+      )}
+    </View>
+  );
+}
+
+const SERIFA = Platform.select({
+  ios: "Georgia",
+  android: "serif",
+  default: "Georgia, 'Times New Roman', serif",
+});
+
+const sombraBotao = Platform.select({
+  web: { boxShadow: "0px 4px 5px rgba(212, 160, 23, 0.3)" },
+  default: {
+    elevation: 6,
     shadowColor: "#D4A017",
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 5,
   },
+});
 
-  btnArea: {
+const styles = StyleSheet.create({
+  container: {
     flex: 1,
-    justifyContent: "center",
+    backgroundColor: "#FFF8E7",
     alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 32,
+  },
+
+  titulo: {
+    fontFamily: SERIFA,
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#5C3D2E",
+    marginBottom: 8,
+  },
+
+  img: {
+    width: 240,
+    height: 240,
+    resizeMode: "contain",
+  },
+
+  areaFrase: {
+    minHeight: 150,
+    width: "100%",
+    maxWidth: 420,
+    alignItems: "center",
+    justifyContent: "center",
+    marginVertical: 16,
+  },
+
+  dica: {
+    fontFamily: SERIFA,
+    fontSize: 16,
+    fontStyle: "italic",
+    color: "#8A6A55",
+    textAlign: "center",
+  },
+
+  papel: {
+    backgroundColor: "#FFFDF5",
+    borderWidth: 1,
+    borderColor: "#E3C779",
+    borderRadius: 8,
+    paddingVertical: 22,
+    paddingHorizontal: 24,
+    width: "100%",
+  },
+
+  textoFrase: {
+    fontFamily: SERIFA,
+    fontSize: 20,
+    lineHeight: 29,
+    fontStyle: "italic",
+    color: "#5C3D2E",
+    textAlign: "center",
+  },
+
+  botao: {
+    width: 230,
+    height: 56,
+    backgroundColor: "#F4B942",
+    borderWidth: 2,
+    borderColor: "#B8860B",
+    borderRadius: 28,
+    alignItems: "center",
+    justifyContent: "center",
+    ...sombraBotao,
+  },
+
+  botaoPressionado: {
+    opacity: 0.8,
   },
 
   textoBotao: {
     fontSize: 18,
     fontWeight: "bold",
-    color: "#FFFFFF",
-    textTransform: "uppercase",
+    color: "#4A2C1A",
+  },
+
+  botaoSecundario: {
+    marginTop: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 22,
+    borderWidth: 1.5,
+    borderColor: "#B8860B",
+    borderRadius: 24,
+  },
+
+  textoBotaoSecundario: {
+    fontSize: 16,
+    color: "#5C3D2E",
   },
 });
-export default App;
